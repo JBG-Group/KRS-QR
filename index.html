@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KATOYA 機材</title>
+<script>
+/*
+ * QR の短いURL（https://q.krs-studio.co.jp/C-0001）を、機材予約の画面（Apps Script）の
+ * ?q=C-0001 に転送するだけのページ。index.html と 404.html は同じ中身にする。
+ * 画面の置き場所が変わったら、下の APP だけ直す（ラベルは貼り替えなくてよい）。
+ * 画面は KATOYA の Google アカウントでしか開けないので、URL が見えても中身は見られない。
+ */
+var APP = 'https://script.google.com/a/macros/krs-studio.co.jp/s/AKfycbwlYwLde4lUcslLtj6Ti8uVTIE9IgnIkAGFpDw70B4f3exbVsu5r0UcjutnnkFF4qrm/exec';
+var code = '';
+try {
+  code = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, '').split('/').pop() || '');
+  if (!code) {
+    var m = location.search.match(/[?&]q=([^&#]+)/);
+    if (m) code = decodeURIComponent(m[1]);
+  }
+} catch (e) { code = ''; }
+var dest = code && code !== 'index.html' ? APP + '?q=' + encodeURIComponent(code) : APP;
+location.replace(dest);
+</script>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 40px 16px; color: #222; line-height: 1.7; }
+  a { color: #1f5fbf; }
+</style>
+</head>
+<body>
+<p>機材のページを開いています…</p>
+<p>開かないときは <a id="go" href="https://script.google.com/a/macros/krs-studio.co.jp/s/AKfycbwlYwLde4lUcslLtj6Ti8uVTIE9IgnIkAGFpDw70B4f3exbVsu5r0UcjutnnkFF4qrm/exec">ここを押してください</a>。</p>
+<script>document.getElementById('go').href = dest;</script>
+</body>
+</html>
